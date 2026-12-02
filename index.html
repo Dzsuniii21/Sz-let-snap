@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -55,6 +54,116 @@ button {
         radial-gradient(circle at 90% 70%, #e8eddf 0%, transparent 35%),
         #fff9ef;
 }
+
+/* OLDALSÓ KARÁCSONYFA MOTÍVUMOK (CSS-alapú fenyőfák díszekkel és fényfüzérekkel) */
+
+.side-tree-container {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.side-tree-left {
+    left: 15px;
+}
+
+.side-tree-right {
+    right: 15px;
+}
+
+.tree-star {
+    font-size: 24px;
+    color: #f4d58d;
+    text-shadow: 0 0 10px #f4d58d, 0 0 20px #fff;
+    margin-bottom: -5px;
+    animation: starTwinkle 2s infinite alternate;
+}
+
+@keyframes starTwinkle {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px #f4d58d); }
+}
+
+.tree-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Fenyőág rétegek */
+.tree-layer {
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 45px solid #2d4c3b;
+    position: relative;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+}
+
+.tree-layer-2 {
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 55px solid #355845;
+    margin-top: -22px;
+}
+
+.tree-layer-3 {
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 65px solid #3d6650;
+    margin-top: -25px;
+}
+
+/* Díszek a fákon */
+.ornament {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.ornament.red { background: #d9534f; box-shadow: 0 0 6px #ff6b6b; }
+.ornament.gold { background: #f0ad4e; box-shadow: 0 0 6px #ffdfba; }
+.ornament.blue { background: #5bc0de; box-shadow: 0 0 6px #90e0ef; }
+.ornament.silver { background: #e2e8f0; box-shadow: 0 0 6px #ffffff; }
+
+/* Díszek pozícionálása az árakon */
+.layer-1-ornaments .o1 { top: 20px; left: -8px; }
+.layer-1-ornaments .o2 { top: 30px; left: 5px; }
+
+.layer-2-ornaments .o1 { top: 25px; left: -20px; }
+.layer-2-ornaments .o2 { top: 35px; left: 12px; }
+.layer-2-ornaments .o3 { top: 40px; left: -5px; }
+
+.layer-3-ornaments .o1 { top: 30px; left: -30px; }
+.layer-3-ornaments .o2 { top: 45px; left: 22px; }
+.layer-3-ornaments .o3 { top: 35px; left: 5px; }
+.layer-3-ornaments .o4 { top: 52px; left: -15px; }
+
+/* Fenyő törzse */
+.tree-trunk {
+    width: 18px;
+    height: 25px;
+    background: #5c4033;
+    border-radius: 2px;
+    margin-top: -2px;
+    box-shadow: inset 2px 0 4px rgba(0,0,0,0.3);
+}
+
+@media(max-width: 900px) {
+    .side-tree-container {
+        display: none; /* Mobilon elrejtjük a képernyő szűkössége miatt */
+    }
+}
+
 
 /* CONFETTI */
 
@@ -548,6 +657,52 @@ footer {
 <div class="background"></div>
 <div id="confetti"></div>
 
+<!-- BAL OLDALI KARÁCSONYFA MOTÍVUM -->
+<div class="side-tree-container side-tree-left">
+    <div class="tree-star">★</div>
+    <div class="tree-body">
+        <div class="tree-layer tree-layer-1 layer-1-ornaments">
+            <div class="ornament red o1"></div>
+            <div class="ornament gold o2"></div>
+        </div>
+        <div class="tree-layer tree-layer-2 layer-2-ornaments">
+            <div class="ornament blue o1"></div>
+            <div class="ornament silver o2"></div>
+            <div class="ornament red o3"></div>
+        </div>
+        <div class="tree-layer tree-layer-3 layer-3-ornaments">
+            <div class="ornament gold o1"></div>
+            <div class="ornament red o2"></div>
+            <div class="ornament blue o3"></div>
+            <div class="ornament silver o4"></div>
+        </div>
+        <div class="tree-trunk"></div>
+    </div>
+</div>
+
+<!-- JOBB OLDALI KARÁCSONYFA MOTÍVUM -->
+<div class="side-tree-container side-tree-right">
+    <div class="tree-star">★</div>
+    <div class="tree-body">
+        <div class="tree-layer tree-layer-1 layer-1-ornaments">
+            <div class="ornament gold o1"></div>
+            <div class="ornament blue o2"></div>
+        </div>
+        <div class="tree-layer tree-layer-2 layer-2-ornaments">
+            <div class="ornament red o1"></div>
+            <div class="ornament silver o2"></div>
+            <div class="ornament gold o3"></div>
+        </div>
+        <div class="tree-layer tree-layer-3 layer-3-ornaments">
+            <div class="ornament blue o1"></div>
+            <div class="ornament gold o2"></div>
+            <div class="ornament red o3"></div>
+            <div class="ornament silver o4"></div>
+        </div>
+        <div class="tree-trunk"></div>
+    </div>
+</div>
+
 <!-- ZENE -->
 <audio id="birthdayMusic" loop preload="none">
     <source src="Happy Birthday Song Remix 🎂🔥 Powerful Beats & Party Vibes!.mp3" type="audio/mpeg">
@@ -844,4 +999,3 @@ window.addEventListener("load", () => {
 
 </body>
 </html>
-
